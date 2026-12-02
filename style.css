@@ -844,9 +844,9 @@ pre { margin: 0; padding: 20px; white-space: pre-wrap }
   padding: 22px clamp(16px, 3vw, 32px) 32px
 }
 
-#projectsModal .project-card { grid-column: span 2 }
+#projectsModal .project-card { grid-column: span 3 } /* two per row */
 
-#projectsModal .project-card:nth-child(n+4) { grid-column: span 3 }
+#projectsModal .project-card:last-of-type:nth-of-type(odd) { grid-column: 1 / -1 } /* a leftover card fills its row */
 
 .projects-tags {
   display: flex;
@@ -1039,6 +1039,163 @@ li.projects-tags {
 }
 
 .project-link:hover:after { transform: translate(2px, -2px) }
+
+/* ---------- Hardware Lab (motherboard builds inside the Projects popup) ---------- */
+.build-lab {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 28px
+}
+
+.build-lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 18px
+}
+
+.build-lab-header .eyebrow { margin-bottom: 4px }
+
+.build-lab-header h3 {
+  margin-bottom: 4px;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -.02em
+}
+
+.build-lab-header p:not(.eyebrow) { margin: 0; color: var(--muted); font-size: .95rem }
+
+.build-lab-count {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 4px 14px;
+  color: var(--muted);
+  font-size: .85rem;
+  white-space: nowrap
+}
+
+.build-lab-count b { color: var(--ink) }
+
+/* Fits as many cards per row as the popup has room for; new builds wrap on their own */
+.build-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  align-items: start;
+  gap: 16px
+}
+
+.build-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .03), transparent), var(--panel);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .3);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease
+}
+
+.build-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(111, 140, 255, .4);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, .45), 0 0 40px rgba(111, 140, 255, .1)
+}
+
+.build-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover; /* real photos of any size crop to the same frame */
+  border-bottom: 1px solid var(--line)
+}
+
+.build-body { display: grid; gap: 10px; padding: 16px 18px 18px }
+
+.build-body p,
+.build-body h4 { margin: 0 }
+
+.build-kind {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 700
+}
+
+.build-body h4 { font-size: 1.15rem; font-weight: 800; line-height: 1.3; letter-spacing: -.01em }
+
+.build-copy { color: var(--muted); font-size: .92rem; line-height: 1.5 }
+
+.build-specs,
+.build-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-soft);
+  font-size: .88rem;
+  line-height: 1.5;
+  list-style: none
+}
+
+.build-specs li { position: relative; padding-left: 18px }
+
+.build-specs li:before {
+  position: absolute;
+  top: .5em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: ""
+}
+
+.build-specs b { color: var(--ink) }
+
+/* Buttons stay together on top; opened lists take the full width below */
+.build-toggles { display: flex; flex-wrap: wrap; gap: 12px 8px }
+
+.build-toggles .tag-toggle-list { order: 1; flex: 0 0 100%; min-width: 0 }
+
+.build-steps { counter-reset: build-step; gap: 12px }
+
+.build-steps li { position: relative; padding-left: 36px; counter-increment: build-step; overflow-wrap: anywhere }
+
+.build-steps li:before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid rgba(111, 140, 255, .4);
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 700;
+  content: counter(build-step)
+}
+
+.build-specs:not([hidden]),
+.build-steps:not([hidden]) { animation: rise .3s ease }
+
+.build-steps code {
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .07);
+  font-family: var(--mono);
+  font-size: .8rem
+}
 
 .visual-universal { background: url("assets/uni.png") top center / cover }
 .visual-pos { background: url("assets/POS.png") center / cover }
@@ -1536,9 +1693,7 @@ li.projects-tags {
   .stats-band article:last-child { grid-column: 1 / -1 }
 
   #projectsModal .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  #projectsModal .project-card,
-  #projectsModal .project-card:nth-child(n+4) { grid-column: auto }
-  #projectsModal .project-card:last-child { grid-column: 1 / -1 }
+  #projectsModal .project-card { grid-column: auto }
 
   .work-launch { grid-template-columns: minmax(0, 1fr) auto }
   .work-launch-previews { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start }
@@ -1715,7 +1870,7 @@ li.projects-tags {
 
   .stats-band article:last-child,
   .service-list article:last-child,
-  #projectsModal .project-card:last-child { grid-column: auto }
+  #projectsModal .project-card:last-of-type:nth-of-type(odd) { grid-column: auto }
 
   /* Footer: centered, links become compact wrapping chips */
   .portfolio-footer {

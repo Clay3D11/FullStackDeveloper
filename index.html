@@ -762,6 +762,116 @@
               <a class="project-link" href="#" aria-label="View LimitlessVisual.com project">Coming Soon!</a>
             </div>
           </article> -->
+
+          <!-- Hardware Lab: motherboard / single-board builds.
+               Add a build: copy one <article class="build-card"> block, then change its picture and text.
+               The build count and the "Specs" and "View setup steps" buttons are added by script.js. -->
+          <section class="build-lab" aria-labelledby="buildLabTitle">
+            <div class="build-lab-header">
+              <div>
+                <p class="eyebrow">Hardware &amp; Networking</p>
+                <h3 id="buildLabTitle">Hardware Lab</h3>
+                <p>Motherboard PC builds, configured from a blank board to a secure, networked machine.</p>
+              </div>
+              <span class="build-lab-count"><b data-count-for="#projectsModal .build-card">0</b> builds</span>
+            </div>
+            <div class="build-grid">
+              <!-- Raspberry Pi Zero W -->
+              <article class="build-card">
+                <img class="build-photo" src="assets/pi-zero-w.svg" alt="Raspberry Pi Zero W board" width="800" height="500" loading="lazy" />
+                <div class="build-body">
+                  <p class="build-kind">Single-board &middot; 512MB</p>
+                  <h4>Raspberry Pi Zero W</h4>
+                  <p class="build-copy">A tiny wireless Linux node, set up headless: no monitor, no keyboard.</p>
+                  <ul class="build-specs">
+                    <li><b>Processor:</b> 1 GHz single-core BCM2835</li>
+                    <li><b>Memory:</b> 512MB RAM</li>
+                    <li><b>Network:</b> 2.4 GHz Wi-Fi and Bluetooth 4.1</li>
+                    <li><b>Focus:</b> headless Linux and secure remote access</li>
+                  </ul>
+                  <ol class="build-steps">
+                    <li>Flash Raspberry Pi OS Lite (32-bit) to a microSD card with Raspberry Pi Imager.</li>
+                    <li>Preload the hostname, user account, 2.4 GHz Wi-Fi, and SSH settings before first boot.</li>
+                    <li>Boot the board and find it on the network by hostname or in the router's device list.</li>
+                    <li>Connect over SSH and update the system with <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>
+                    <li>Reserve a fixed IP address for the board in the router (DHCP reservation).</li>
+                    <li>Add SSH public/private keys, test the login, then turn off password sign-in.</li>
+                  </ol>
+                  <ul class="projects-tags" aria-label="Raspberry Pi Zero W skills">
+                    <li>Raspberry Pi OS Lite</li>
+                    <li>Headless setup</li>
+                    <li>Wi-Fi</li>
+                    <li>SSH keys</li>
+                    <li>DHCP</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Raspberry Pi Zero 2 W -->
+              <article class="build-card">
+                <img class="build-photo" src="assets/pi-zero-2w.svg" alt="Raspberry Pi Zero 2 W board" width="800" height="500" loading="lazy" />
+                <div class="build-body">
+                  <p class="build-kind">Single-board &middot; 512MB</p>
+                  <h4>Raspberry Pi Zero 2 W</h4>
+                  <p class="build-copy">The same small footprint with four cores, set up as a hardened wireless node.</p>
+                  <ul class="build-specs">
+                    <li><b>Processor:</b> 1 GHz quad-core 64-bit Cortex-A53</li>
+                    <li><b>Memory:</b> 512MB RAM</li>
+                    <li><b>Network:</b> 2.4 GHz Wi-Fi and Bluetooth 4.2</li>
+                    <li><b>Focus:</b> 64-bit Linux and network hardening</li>
+                  </ul>
+                  <ol class="build-steps">
+                    <li>Flash Raspberry Pi OS Lite (64-bit) to a microSD card with Raspberry Pi Imager.</li>
+                    <li>Preload the hostname, user account, Wi-Fi country, and SSH key before first boot.</li>
+                    <li>Connect over SSH, update the system, and set the time zone and locale.</li>
+                    <li>Reserve a fixed IP address in the router and check it with <code>ip addr</code> and <code>ping</code>.</li>
+                    <li>Allow SSH through the UFW firewall, then enable it to block other incoming traffic.</li>
+                    <li>Turn on automatic security updates and check services with <code>systemctl</code>.</li>
+                  </ol>
+                  <ul class="projects-tags" aria-label="Raspberry Pi Zero 2 W skills">
+                    <li>64-bit Linux</li>
+                    <li>UFW firewall</li>
+                    <li>SSH keys</li>
+                    <li>systemd</li>
+                    <li>Network security</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Raspberry Pi 5 16GB -->
+              <article class="build-card">
+                <img class="build-photo" src="assets/pi-5-16gb.svg" alt="Raspberry Pi 5 16GB board" width="800" height="500" loading="lazy" />
+                <div class="build-body">
+                  <p class="build-kind">Single-board &middot; 16GB</p>
+                  <h4>Raspberry Pi 5 16GB</h4>
+                  <p class="build-copy">The most powerful board in the lab, set up as a compact Linux and Docker server.</p>
+                  <ul class="build-specs">
+                    <li><b>Processor:</b> 2.4 GHz quad-core 64-bit Cortex-A76</li>
+                    <li><b>Memory:</b> 16GB LPDDR4X RAM</li>
+                    <li><b>Network:</b> Gigabit Ethernet, dual-band Wi-Fi 5, Bluetooth 5.0</li>
+                    <li><b>Focus:</b> home server, containers, and wired networking</li>
+                  </ul>
+                  <ol class="build-steps">
+                    <li>Fit cooling and use a 27W USB-C power supply for stable performance.</li>
+                    <li>Flash Raspberry Pi OS (64-bit), then preload the hostname, user account, and SSH key.</li>
+                    <li>Connect Gigabit Ethernet and reserve a fixed IP address in the router.</li>
+                    <li>Update the system and bootloader with <code>sudo apt full-upgrade</code> and <code>sudo rpi-eeprom-update</code>.</li>
+                    <li>Secure remote access with SSH keys and a UFW firewall.</li>
+                    <li>Install Docker and Docker Compose to run services in containers.</li>
+                    <li>Check temperature and network speed with <code>vcgencmd measure_temp</code> and <code>iperf3</code>.</li>
+                  </ol>
+                  <ul class="projects-tags" aria-label="Raspberry Pi 5 16GB skills">
+                    <li>64-bit Linux</li>
+                    <li>Docker</li>
+                    <li>Gigabit Ethernet</li>
+                    <li>SSH keys</li>
+                    <li>UFW firewall</li>
+                    <li>Home server</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </section>
         </div>
       </article>
     </div>

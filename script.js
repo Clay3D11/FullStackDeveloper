@@ -146,6 +146,36 @@ projectCards.forEach((card) => {
   visual.append(actions);
 });
 
+/* Hardware Lab: specs and setup steps collapse behind two buttons that share one row */
+$$("#projectsModal .build-card").forEach((card, index) => {
+  const title = $("h4", card)?.textContent?.trim();
+  const row = document.createElement("div");
+  row.className = "build-toggles";
+
+  [
+    { list: $(".build-specs", card), label: "Specs", id: "buildSpecs" },
+    { list: $(".build-steps", card), label: "View setup steps", id: "buildSteps" },
+  ].forEach(({ list, label, id }) => {
+    if (!list) return;
+
+    list.id ||= `${id}${index + 1}`;
+    list.hidden = true;
+    list.classList.add("tag-toggle-list");
+
+    const { button } = makeToggle({
+      wrapperClass: "",
+      buttonClass: "tag-toggle-button project-tag-toggle-button",
+      label,
+      ariaLabel: title ? `${label} for ${title}` : "",
+      contentId: list.id,
+    });
+
+    if (!row.isConnected) list.before(row);
+    row.append(button, list);
+    setupToggle(button, list);
+  });
+});
+
 /* Landing card: project count + one small preview per card (cover classes come from the cards) */
 $$("[data-project-count]").forEach((el) => (el.textContent = projectCards.length));
 
