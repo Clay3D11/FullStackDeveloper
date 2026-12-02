@@ -1080,10 +1080,10 @@ li.projects-tags {
 
 .build-lab-count b { color: var(--ink) }
 
-/* Fits as many cards per row as the popup has room for; new builds wrap on their own */
+/* Two cards per row (one on phones); new builds wrap on their own */
 .build-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 16px
 }
@@ -1110,7 +1110,7 @@ li.projects-tags {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2 / 1;
   object-fit: cover; /* real photos of any size crop to the same frame */
   border-bottom: 1px solid var(--line)
 }
@@ -1130,6 +1130,12 @@ li.projects-tags {
 .build-body h4 { font-size: 1.15rem; font-weight: 800; line-height: 1.3; letter-spacing: -.01em }
 
 .build-copy { color: var(--muted); font-size: .92rem; line-height: 1.5 }
+
+/* Desktop: room for two lines of text and two rows of tags, so closed cards match in height */
+@media (min-width: 981px) {
+  .build-copy { min-height: 3em }
+  .build-body .projects-tags { min-height: 70px; align-content: flex-start }
+}
 
 .build-specs,
 .build-steps {
@@ -1863,6 +1869,7 @@ li.projects-tags {
 
   .stats-band,
   #projectsModal .project-grid,
+  .build-grid,
   .service-list,
   .timeline { grid-template-columns: minmax(0, 1fr) }
 
