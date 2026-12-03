@@ -764,7 +764,8 @@
           </article> -->
 
           <!-- Hardware Lab: motherboard / single-board builds.
-               Add a build: copy one <article class="build-card"> block, then change its picture and text.
+               Add a build: copy one <article class="build-card"> block, then change its pictures and text.
+               Photo slides: add one <img> per photo inside .build-slides; arrows and counter appear from 2 photos.
                The build count and the "Specs" and "View setup steps" buttons are added by script.js. -->
           <section class="build-lab" aria-labelledby="buildLabTitle">
             <div class="build-lab-header">
@@ -778,24 +779,27 @@
             <div class="build-grid">
               <!-- Custom AORUS Desktop PC -->
               <article class="build-card">
-                <img class="build-photo" src="assets/aorus-desktop.svg" alt="Custom desktop PC with liquid cooling and RGB fans" width="800" height="500" loading="lazy" />
+                <div class="build-slides">
+                  <img src="assets/aorus-desktop.svg" alt="Custom desktop PC with liquid cooling and RGB fans" width="800" height="500" loading="lazy" />
+                </div>
                 <div class="build-body">
                   <p class="build-kind">Desktop PC &middot; Gigabyte AORUS</p>
-                  <h4>Custom AORUS Desktop PC</h4>
+                  <h4>AORUS Desktop PC</h4>
                   <p class="build-copy">My main developer PC: Windows 11 Pro with an Ubuntu terminal and Kali Linux in Hyper-V.</p>
                   <ul class="build-specs">
-                    <li><b>Graphics card:</b> Gigabyte GeForce RTX Vision series (likely)</li>
+                    <li><b>Motherboard:</b> AORUS Gigabyte</li>
+                    <li><b>Inter Core I9:</b> 12900K Desktop Processor 16 (8P + 8E) Cores up to 5.2 GHz Unlocked LGA1700 600 Series Chipset 125w</li>
+                    <li><b>Graphics card:</b> Gigabyte GeForce RTX Vision series</li>
+                    <li><b>Memory:</b> Corsair Vengeance LPX, 4 sticks</li>
+                    <li><b>Storage:</b> Samsung 980 PRO M.2 NVMe SSD</li>
                     <li><b>CPU cooler:</b> Corsair iCUE RGB AIO liquid cooler</li>
-                    <li><b>Memory:</b> Corsair Vengeance LPX, 4 sticks (likely)</li>
-                    <li><b>Motherboard:</b> Gigabyte AORUS</li>
-                    <li><b>Storage:</b> Samsung 980 PRO M.2 NVMe SSD (likely)</li>
                     <li><b>Radiator and fans:</b> Corsair liquid cooling system</li>
                     <li><b>Rear exhaust:</b> Corsair RGB fan</li>
                     <li><b>Top exhaust:</b> Corsair RGB fan</li>
-                    <li><b>Case:</b> Corsair 4000D Airflow (likely)</li>
-                    <li><b>Motherboard power:</b> 24-pin ATX connector</li>
+                    <li><b>Case:</b> Corsair 4000D Airflow</li>
+                    <!-- <li><b>Motherboard power:</b> 24-pin ATX connector</li> -->
                     <li><b>Power supply:</b> PSU in the bottom compartment</li>
-                    <li><b>Graphics power:</b> PCIe power connectors</li>
+                    <!-- <li><b>Graphics power:</b> PCIe power connectors</li> -->
                   </ul>
                   <ol class="build-steps">
                     <li>Assemble the PC: motherboard, memory, M.2 SSD, liquid cooler, graphics card, fans, and power cables.</li>
@@ -822,7 +826,13 @@
 
               <!-- Raspberry Pi Zero W -->
               <article class="build-card">
-                <img class="build-photo" src="assets/pi-zero-w.svg" alt="Raspberry Pi Zero W board" width="800" height="500" loading="lazy" />
+                <div class="build-slides">
+                  <img src="assets/pi-zero-w.svg" alt="Raspberry Pi Zero W board illustration" width="800" height="500" loading="lazy" />
+                  <img src="assets/pi-zero-w-cover.webp" alt="Raspberry Pi Zero W board" width="1200" height="600" loading="lazy" />
+                  <img src="assets/pi-zero-w-1.webp" alt="Raspberry Pi Zero W in a clear case with a heatsink" width="1200" height="800" loading="lazy" />
+                  <img src="assets/pi-zero-w-2.webp" alt="Raspberry Pi Zero W held in one hand for scale" width="1200" height="800" loading="lazy" />
+                  <img src="assets/pi-zero-w-3.webp" alt="Raspberry Pi Zero W with an HDMI adapter connected" width="1200" height="800" loading="lazy" style="object-position: center 12%" />
+                </div>
                 <div class="build-body">
                   <p class="build-kind">Single-board &middot; 512MB</p>
                   <h4>Raspberry Pi Zero W</h4>
@@ -853,7 +863,10 @@
 
               <!-- Raspberry Pi Zero 2 W -->
               <article class="build-card">
-                <img class="build-photo" src="assets/pi-zero-2w.svg" alt="Raspberry Pi Zero 2 W board" width="800" height="500" loading="lazy" />
+                <div class="build-slides">
+                  <img src="assets/pi-zero-2w.svg" alt="Raspberry Pi Zero 2 W board illustration" width="800" height="500" loading="lazy" />
+                  <img src="assets/pi-zero-2w-cover.webp" alt="Raspberry Pi Zero 2 W board" width="1200" height="600" loading="lazy" />
+                </div>
                 <div class="build-body">
                   <p class="build-kind">Single-board &middot; 512MB</p>
                   <h4>Raspberry Pi Zero 2 W</h4>
@@ -884,7 +897,10 @@
 
               <!-- Raspberry Pi 5 16GB -->
               <article class="build-card">
-                <img class="build-photo" src="assets/pi-5-16gb.svg" alt="Raspberry Pi 5 16GB board" width="800" height="500" loading="lazy" />
+                <div class="build-slides">
+                  <img src="assets/pi-5-16gb.svg" alt="Raspberry Pi 5 16GB board illustration" width="800" height="500" loading="lazy" />
+                  <img src="assets/pi-5-16gb-cover.webp" alt="Raspberry Pi 5 16GB board" width="1200" height="600" loading="lazy" />
+                </div>
                 <div class="build-body">
                   <p class="build-kind">Single-board &middot; 16GB</p>
                   <h4>Raspberry Pi 5 16GB</h4>
@@ -915,6 +931,12 @@
                 </div>
               </article>
             </div>
+            <!-- Required by the photo licenses: keep while these board photos are in use -->
+            <p class="build-credits">
+              Board photos, cropped: Zero W by <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Zero_W_(32974172980)_(cropped).jpg" target="_blank" rel="noreferrer">Les Pounder</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noreferrer">CC BY-SA 2.0</a>),
+              Zero 2 W by <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Zero_2_W_--_2024_--_0008.jpg" target="_blank" rel="noreferrer">Anil &Ouml;ztas</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>),
+              Pi 5 by <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_SBC.jpg" target="_blank" rel="noreferrer">SimonWaldherr</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>).
+            </p>
           </section>
         </div>
       </article>

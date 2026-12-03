@@ -176,6 +176,34 @@ $$("#projectsModal .build-card").forEach((card, index) => {
   });
 });
 
+/* Hardware Lab: photo slides get arrows and a counter when a card has 2 or more photos */
+$$("#projectsModal .build-slides").forEach((slides) => {
+  const total = slides.children.length;
+  if (total < 2) return;
+
+  const gallery = document.createElement("div");
+  gallery.className = "build-gallery";
+  slides.before(gallery);
+  gallery.innerHTML = `
+    <button class="build-arrow" type="button" data-step="-1" aria-label="Previous photo">&larr;</button>
+    <span class="build-counter">1 / ${total}</span>
+    <button class="build-arrow" type="button" data-step="1" aria-label="Next photo">&rarr;</button>`;
+  gallery.prepend(slides);
+
+  const current = () => Math.round(slides.scrollLeft / slides.clientWidth) || 0;
+
+  $$(".build-arrow", gallery).forEach((arrow) => {
+    arrow.addEventListener("click", () => {
+      const next = (current() + Number(arrow.dataset.step) + total) % total; // last photo loops to the first
+      slides.scrollTo({ left: next * slides.clientWidth });
+    });
+  });
+
+  slides.addEventListener("scroll", () => {
+    $(".build-counter", gallery).textContent = `${current() + 1} / ${total}`;
+  }, { passive: true });
+});
+
 /* Landing card: project count + one small preview per card (cover classes come from the cards) */
 $$("[data-project-count]").forEach((el) => (el.textContent = projectCards.length));
 

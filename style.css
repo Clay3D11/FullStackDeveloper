@@ -1106,14 +1106,59 @@ li.projects-tags {
   box-shadow: 0 26px 70px rgba(0, 0, 0, .45), 0 0 40px rgba(111, 140, 255, .1)
 }
 
-.build-photo {
-  display: block;
-  width: 100%;
-  height: auto;
+/* Photo slides: swipe or use the arrows (script.js adds them from 2 photos) */
+.build-gallery { position: relative }
+
+.build-slides {
+  display: flex;
+  overflow-x: auto;
   aspect-ratio: 2 / 1;
-  object-fit: cover; /* real photos of any size crop to the same frame */
-  border-bottom: 1px solid var(--line)
+  border-bottom: 1px solid var(--line);
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none
 }
+
+.build-slides img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* photos of any size crop to the same frame */
+  scroll-snap-align: start;
+  scroll-snap-stop: always
+}
+
+.build-arrow,
+.build-counter {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(10, 11, 15, .6)
+}
+
+.build-arrow {
+  top: 50%;
+  left: 10px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background .18s ease, border-color .18s ease
+}
+
+.build-arrow[data-step="1"] { right: 10px; left: auto }
+
+.build-arrow:hover { border-color: var(--accent); background: rgba(10, 11, 15, .9) }
+
+.build-counter { right: 10px; bottom: 10px; padding: 2px 10px; font-family: var(--mono); font-size: .72rem; font-weight: 700 }
+
+.build-credits { margin: 16px 0 0; color: var(--muted); font-size: .72rem }
+
+.build-credits a { text-decoration: underline; text-underline-offset: 2px }
 
 .build-body { display: grid; gap: 10px; padding: 16px 18px 18px }
 
@@ -1663,7 +1708,8 @@ li.projects-tags {
 .reveal-ready.revealed { opacity: 1; transform: translateY(0) }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto }
+  html,
+  .build-slides { scroll-behavior: auto }
 
   *, *:before, *:after {
     transition-duration: .001ms !important;
