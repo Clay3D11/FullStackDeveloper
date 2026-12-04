@@ -1128,6 +1128,12 @@ li.projects-tags {
   scroll-snap-stop: always
 }
 
+/* Fit variant: shows the whole photo (labels, product shots) instead of cropping */
+.build-slides--fit img:not(:first-child) {
+  object-fit: contain;
+  background: #fff
+}
+
 .build-arrow,
 .build-counter {
   position: absolute;
